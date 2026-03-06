@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu ❤️</title>
+    <!-- Import Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff8fa3;
+            --secondary: #c9184a;
+            --bg-color: #fff0f3;
+            --text-color: #590d22;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        /* Background Animation Hearts */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp 10s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container Utama */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 143, 163, 0.3);
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--secondary);
+        }
+
+        p {
+            margin: 15px 0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Tombol */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(255, 143, 163, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 143, 163, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* Layar / Sections */
+        .screen {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Game Canvas */
+        #gameCanvas {
+            background: #fff;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            cursor: none; /* Sembunyikan kursor saat main */
+            touch-action: none;
+        }
+
+        .score-board {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        /* Typing Effect */
+        .typing-text {
+            font-size: 1.1rem;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Tombol No yang kabur */
+        #btnNo {
+            position: relative;
+            transition: 0.2s;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        /* Music Button */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            font-size: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+                padding: 1.5rem;
+            }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Music Control -->
+    <div class="music-control" onclick="toggleMusic()" title="Play/Pause Music">
+        🎵
+    </div>
+    <!-- Ganti src dengan link MP3 romantis Anda -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        
+        <!-- 1. Halaman Pembuka -->
+        <div id="introScreen" class="screen active">
+            <h1>Hai Kamu! ❤️</h1>
+            <p>Aku bikin sesuatu spesial buat kamu.</p>
+            <p>Tapi sebelum itu, kamu harus menyelesaikan game kecil ini dulu ya...</p>
+            <button class="btn" onclick="startGame()">Mulai Game 🎮</button>
+        </div>
+
+        <!-- 2. Halaman Mini Game -->
+        <div id="gameScreen" class="screen">
+            <div class="score-board">Hati Tertangkap: <span id="score">0</span> / 10</div>
+            <canvas id="gameCanvas" width="300" height="400"></canvas>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Gerakkan mouse/jari untuk menangkap hati!</p>
+        </div>
+
+        <!-- 3. Transisi Menang -->
+        <div id="winScreen" class="screen">
+            <h1>Wow! Kamu Hebat! 💖</h1>
+            <p>Padahal sebenarnya... kamu sudah menangkap hatiku sejak lama.</p>
+            <button class="btn" onclick="startConfession()">Lanjut...</button>
+        </div>
+
+        <!-- 4. Confession Text -->
+        <div id="confessionScreen" class="screen">
+            <h2>Sejak kita kenal...</h2>
+            <div class="typing-text" id="typingContainer"></div>
+        </div>
+
+        <!-- 5. Pertanyaan Utama -->
+        <div id="questionScreen" class="screen">
+            <h1>Maukah kamu jadi pacarku?</h1>
+            <div style="margin-top: 30px;">
+                <button class="btn" onclick="acceptLove()">Iya ❤️</button>
+                <button class="btn btn-secondary" id="btnNo" onmouseover="moveButton()" onclick="moveButton()">Tidak 😅</button>
+            </div>
+        </div>
+
+        <!-- 6. Akhir (Yes) -->
+        <div id="successScreen" class="screen">
+            <h1>Yeyyy! 🎉</h1>
+            <p>Kamu baru saja membuat aku jadi orang paling bahagia di dunia!</p>
+            <p style="font-size: 3rem;">❤️</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. Background Hearts Generator ---
+        function createBgHearts() {
+            const container = document.getElementById('bgHearts');
+            const heartSymbols = ['❤️', '💖', '🌸', '✨'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 500);
+        }
+        createBgHearts();
+
+        // --- 2. Audio Control ---
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                document.querySelector('.music-control').innerText = '🎵';
+            } else {
+                music.play();
+                document.querySelector('.music-control').innerText = '⏸️';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- 3. Navigation Logic ---
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startGame() {
+            showScreen('gameScreen');
+            initGame();
+        }
+
+        function startConfession() {
+            showScreen('confessionScreen');
+            typeWriter("Kamu jadi orang yang sangat spesial buat aku.", document.getElementById('typingContainer'));
+        }
+
+        // --- 4. Mini Game Logic (Canvas) ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let score = 0;
+        let gameRunning = false;
+        let basket = { x: 125, y: 350, width: 60, height: 40 };
+        let hearts = [];
+        let animationId;
+
+        // Mouse/Touch Control
+        function moveBasket(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX;
+            if(e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+            }
+            basket.x = clientX - rect.left - basket.width / 2;
+            
+            // Boundary check
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > canvas.width) basket.x = canvas.width - basket.width;
+        }
+
+        canvas.addEventListener('mousemove', moveBasket);
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); moveBasket(e); }, {passive: false});
+
+        function initGame() {
+            score = 0;
+            hearts = [];
+            gameRunning = true;
+            document.getElementById('score').innerText = score;
+            canvas.style.cursor = 'none';
+            gameLoop();
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Basket (Emoji)
+            ctx.font = "40px Arial";
+            ctx.fillText("🧺", basket.x, basket.y + 30);
+
+            // Spawn Hearts
+            if (Math.random() < 0.03) {
+                hearts.push({
+                    x: Math.random() * (canvas.width - 30),
+                    y: -30,
+                    speed: Math.random() * 2 + 2,
+                    emoji: Math.random() > 0.5 ? "❤️" : "💖"
+                });
+            }
+
+            // Update & Draw Hearts
+            for (let i = 0; i < hearts.length; i++) {
+                let h = hearts[i];
+                h.y += h.speed;
+                ctx.fillText(h.emoji, h.x, h.y);
+
+                // Collision Detection
+                if (
+                    h.y > basket.y &&
+                    h.y < basket.y + 40 &&
+                    h.x > basket.x &&
+                    h.x < basket.x + basket.width
+                ) {
+                    score++;
+                    document.getElementById('score').innerText = score;
+                    hearts.splice(i, 1);
+                    i--;
+                    
+                    // Win Condition
+                    if (score >= 10) {
+                        gameRunning = false;
+                        cancelAnimationFrame(animationId);
+                        setTimeout(() => {
+                            showScreen('winScreen');
+                        }, 500);
+                    }
+                }
+                // Remove off-screen hearts
+                else if (h.y > canvas.height) {
+                    hearts.splice(i, 1);
+                    i--;
+                }
+            }
+
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        // --- 5. Typing Effect ---
+        function typeWriter(text, element) {
+            let i = 0;
+            element.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                } else {
+                    // Finish typing, show question
+                    setTimeout(() => {
+                        showScreen('questionScreen');
+                    }, 1000);
+                }
+            }
+            type();
+        }
+
+        // --- 6. Question Logic ---
+        function moveButton() {
+            const btn = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function acceptLove() {
+            showScreen('successScreen');
+            createConfetti();
+            if(!isPlaying) toggleMusic(); // Play music if not playing
+        }
+
+        // --- 7. Confetti Effect ---
+        function createConfetti() {
+            const colors = ['#ff8fa3', '#c9184a', '#fff', '#ffd700'];
+            for (let i = 0; i < 100; i++) {
+                const conf = document.createElement('div');
+                conf.classList.add('confetti');
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(conf);
+                
+                setTimeout(() => conf.remove(), 4000);
+            }
+        }
+
+    </script>
+</body>
+</html>
